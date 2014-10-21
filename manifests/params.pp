@@ -15,6 +15,7 @@ class bind::params {
       } else {
         $file_bindkeys   = '/etc/named.iscdlv.key'
       }
+      $service_restart_command = "service ${servicename} reload"
     }
     'Debian': {
       $packagenameprefix = 'bind9'
@@ -24,6 +25,7 @@ class bind::params {
       $file_hint         = '/etc/bind/db.root'
       $file_rfc1912      = '/etc/bind/named.conf.default-zones'
       $file_bindkeys     = '/etc/named.iscdlv.key'
+      $service_restart_command = "service ${servicename} reload"
     }
     'Freebsd': {
       $packagenameprefix = 'bind910'
@@ -42,6 +44,7 @@ class bind::params {
       $file_hint         = 'named.ca'
       $file_rfc1912      = '/etc/named.rfc1912.zones'
       $file_bindkeys     = '/etc/named.iscdlv.key'
+      $service_restart_command = "service ${servicename} reload"
     }
   }
 

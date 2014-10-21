@@ -22,6 +22,7 @@ class bind (
   $packagenameprefix = $::bind::params::packagenameprefix,
   $binduser          = $::bind::params::binduser,
   $bindgroup         = $::bind::params::bindgroup,
+  $service_restart_command = $::bind::params::service_restart_command,
 ) inherits ::bind::params {
 
   # Chroot differences
@@ -49,6 +50,7 @@ class bind (
   class { '::bind::service':
     servicename    => "${servicename}${servicenamesuffix}",
     service_reload => $service_reload,
+    service_restart_command => $service_restart_command,
   }
 
   # We want a nice log file which the package doesn't provide a location for
