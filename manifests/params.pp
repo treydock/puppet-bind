@@ -15,7 +15,11 @@ class bind::params {
       } else {
         $file_bindkeys   = '/etc/named.iscdlv.key'
       }
-      $service_restart_command = "service ${servicename} reload"
+      if versioncmp($facts['os']['release']['major'], '6') > 0 {
+        $service_restart_command = "systemctl reload ${servicename}"
+      } else {
+        $service_restart_command = "service ${servicename} reload"
+      }
     }
     'Debian': {
       $packagenameprefix = 'bind9'
